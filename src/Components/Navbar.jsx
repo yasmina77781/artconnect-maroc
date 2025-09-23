@@ -7,7 +7,7 @@ const Navbar = () => {
       width: "100%",
       background: "linear-gradient(to right, #2781AB, #ffffff)",
       fontFamily: "'Scheherazade New', serif",
-      padding: "5px 20px", // smaller padding
+      padding: "5px 20px",
       display: "flex",
       alignItems: "center",
       gap: "20px",
@@ -15,43 +15,59 @@ const Navbar = () => {
       boxSizing: "border-box",
     },
     logoSection: {
+      position: "relative", // allow overlay
       backgroundImage: `url(${bgImage})`,
       backgroundSize: "cover",
       backgroundPosition: "center",
-      padding: "5px 15px", // smaller padding
+      padding: "5px 15px",
       borderRadius: "8px",
       display: "flex",
       flexDirection: "column",
-      gap: "2px", // smaller gap
+      gap: "2px",
       minWidth: "180px",
     },
-    logo: {
+    overlay: {
+      position: "absolute",
+      top: 0,
+      left: 0,
+      width: "100%",
+      height: "100%",
+      backgroundColor: "rgba(0,0,0,0.3)", // 30% opacity overlay
+      borderRadius: "8px",
+      zIndex: 1,
+    },
+    logoText: {
+      position: "relative",
+      zIndex: 2,
       margin: 0,
-      fontSize: "20px", // smaller font
+      fontSize: "20px",
       color: "#fff",
     },
     description: {
+      position: "relative",
+      zIndex: 2,
       margin: 0,
-      fontSize: "10px", // smaller font
+      fontSize: "10px",
       color: "#f0f0f0",
     },
     navLinks: {
       display: "flex",
       alignItems: "center",
-      gap: "15px", // smaller gap
+      gap: "65px",
       flexWrap: "wrap",
+      marginLeft: "450px",
     },
     navItem: {
       color: "black",
       cursor: "pointer",
-      fontSize: "14px",
+      fontSize: "18px",
     },
     homeButton: {
-      backgroundColor: "gray",
+      backgroundColor: "#D9D9D9",
       color: "black",
       border: "none",
-      padding: "5px 10px", // smaller button
-      borderRadius: "5px",
+      padding: "5px 10px",
+      borderRadius: "20px",
       cursor: "pointer",
       fontSize: "14px",
     },
@@ -60,7 +76,7 @@ const Navbar = () => {
       color: "white",
       border: "none",
       padding: "5px 10px",
-      borderRadius: "5px",
+      borderRadius: "20px",
       cursor: "pointer",
       fontSize: "14px",
     },
@@ -69,7 +85,8 @@ const Navbar = () => {
   return (
     <nav style={styles.navbar}>
       <div style={styles.logoSection}>
-        <h1 style={styles.logo}>ARTCONNECT MAROC</h1>
+        <div style={styles.overlay}></div>
+        <h1 style={styles.logoText}>ARTCONNECT MAROC</h1>
         <p style={styles.description}>HERITAGE CRAFT SOUND SPACE</p>
       </div>
       <div style={styles.navLinks}>
